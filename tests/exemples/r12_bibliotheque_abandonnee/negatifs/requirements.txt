@@ -1,0 +1,6 @@
+# Exemple ✓ de la présentation
+cryptography>=43
+pycryptodome==3.21.0
+pyopenssl
+requests==2.32.3
+-r autres-requirements.txt

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptoagile"
+version = "0.1.0"
+description = "Repère les choix cryptographiques figés dans du code Python (projet Pi2, groupe 3)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "Héloïse Moynot" },
+    { name = "Thomas Lampure" },
+    { name = "Swetha Navaratnam" },
+]
+# Aucune dépendance : l'outil n'utilise que la bibliothèque standard.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+cryptoagile = "cryptoagile.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cryptoagile*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Les fichiers d'exemples sont lus par l'outil, jamais exécutés ni collectés.
+norecursedirs = ["exemples"]

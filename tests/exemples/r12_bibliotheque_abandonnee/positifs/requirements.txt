@@ -1,0 +1,6 @@
+# Exemple ✗ de la présentation
+pycrypto==2.6.1  # attendu: R12/ERROR
+cryptography==3.4.8  # attendu: R12/WARNING
+PyOpenSSL>=19.0  # attendu: R12/WARNING
+simple_crypt  # attendu: R12/ERROR
+requests==2.32.3

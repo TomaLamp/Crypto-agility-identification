@@ -1,0 +1,10 @@
+[project]
+name = "demo-r12"
+version = "0.1.0"
+dependencies = [
+    "pycrypto>=2.6",  # attendu: R12/ERROR
+    "flask>=3.0",
+]
+
+[project.optional-dependencies]
+ssh = ["paramiko==2.7.1"]  # attendu: R12/WARNING

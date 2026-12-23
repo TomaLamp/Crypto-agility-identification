@@ -1,0 +1,21 @@
+# Exemple de configuration. Copier ce fichier, le modifier, puis lancer :
+#   python -m cryptoagile mon_projet/ --config cryptoagile.toml
+# Chaque clé remplace la valeur par défaut (voir cryptoagile/config.py).
+# Les clés absentes gardent leur valeur par défaut.
+
+# Le module crypto « officiel » du projet analysé : y nommer un algorithme est normal.
+modules_crypto_autorises = ["monappli/securite/crypto.py"]
+
+# R1 : longueur à partir de laquelle un littéral est traité comme un vrai secret.
+r1_longueur_min_secret = 12
+
+# R3 : tailles minimales en bits.
+r3_tailles_min = { rsa = 3072, dsa = 3072, dh = 3072, aes = 128 }
+
+# R4 : itérations PBKDF2 en dessous desquelles on signale une faiblesse.
+r4_iterations_pbkdf2_min = 600000
+
+# R12 : bibliothèques abandonnées (nom = remplaçant conseillé).
+[r12_bibliotheques_abandonnees]
+pycrypto = "pycryptodome ou cryptography"
+simple-crypt = "cryptography (Fernet)"

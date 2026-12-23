@@ -1,0 +1,7 @@
+[packages]
+pycrypto = "*"  # attendu: R12/ERROR
+cryptography = "==41.0.7"  # attendu: R12/WARNING
+django = "*"
+
+[dev-packages]
+pytest = "*"

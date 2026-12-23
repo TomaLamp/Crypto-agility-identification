@@ -1,0 +1,25 @@
+# Lance les tests à chaque push et à chaque pull request.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Installer l'outil et pytest
+        run: pip install -e ".[dev]"
+      - name: Lancer les tests
+        run: pytest -v
+      - name: Essayer l'outil sur le mini-repo d'exemples
+        # Le code de sortie vaut 1 s'il y a des ERROR, ce qui est voulu ici.
+        run: cryptoagile tests/exemples --severite-min ERROR || true

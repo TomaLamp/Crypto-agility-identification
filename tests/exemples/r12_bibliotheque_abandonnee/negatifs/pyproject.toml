@@ -1,0 +1,8 @@
+[project]
+name = "demo-r12-ok"
+version = "0.1.0"
+dependencies = ["cryptography>=44.0", "argon2-cffi"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pycryptodome = "^3.21"
